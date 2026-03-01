@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<AnchorPane prefWidth="400" prefHeight="550"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="isi.groupe1.chatisi.controller.LoginController"
+            style="-fx-background-color: linear-gradient(to bottom, #e8f5e9, white);">
+
+    <VBox spacing="20"
+          alignment="CENTER"
+          AnchorPane.topAnchor="100"
+          AnchorPane.leftAnchor="100"
+          AnchorPane.rightAnchor="100">
+
+        <ImageView fitHeight="100" fitWidth="100">
+            <image>
+                <Image url="@../../../assets/user.png"/>
+            </image>
+        </ImageView>
+
+        <Label text="Messagerie"
+               style="-fx-font-size: 30px;
+                      -fx-text-fill: #2e7d32;
+                      -fx-font-weight: bold;" />
+
+        <TextField fx:id="usernameField"
+                   promptText="Nom d'utilisateur"
+                   style="-fx-background-radius: 10; -fx-padding: 10;" />
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Mot de passe"
+                       style="-fx-background-radius: 10; -fx-padding: 10;" />
+
+        <Button text="Se connecter"
+                onAction="#handleLogin"
+                prefWidth="250"
+                style="-fx-background-color: #43a047;
+                       -fx-text-fill: white;
+                       -fx-background-radius: 10;
+                       -fx-font-weight: bold;" />
+
+        <!-- Lien vers la page d'inscription -->
+        <Hyperlink text="Pas encore de compte ? S'inscrire"
+                   onAction="#goToRegister"
+                   style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;" />
+
+    </VBox>
+
+</AnchorPane>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<AnchorPane prefWidth="400" prefHeight="600"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="isi.groupe1.chatisi.controller.RegisterController"
+            style="-fx-background-color: linear-gradient(to bottom, #e8f5e9, white);">
+
+    <VBox spacing="15"
+          alignment="CENTER"
+          AnchorPane.topAnchor="50"
+          AnchorPane.leftAnchor="50"
+          AnchorPane.rightAnchor="50">
+
+        <!-- Logo ou image -->
+        <ImageView fitHeight="100" fitWidth="100">
+            <image>
+                <Image url="@../../../assets/user.png"/>
+            </image>
+        </ImageView>
+
+        <!-- Titre -->
+        <Label text="Inscription"
+               style="-fx-font-size: 28px;
+                      -fx-text-fill: #2e7d32;
+                      -fx-font-weight: bold;" />
+
+        <!-- Champs d'inscription -->
+        <TextField fx:id="usernameField"
+                   promptText="Nom d'utilisateur"
+                   style="-fx-background-radius: 10; -fx-padding: 10;" />
+
+        <TextField fx:id="emailField"
+                   promptText="Email"
+                   style="-fx-background-radius: 10; -fx-padding: 10;" />
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Mot de passe"
+                       style="-fx-background-radius: 10; -fx-padding: 10;" />
+
+        <PasswordField fx:id="confirmPasswordField"
+                       promptText="Confirmer mot de passe"
+                       style="-fx-background-radius: 10; -fx-padding: 10;" />
+
+        <!-- Bouton inscription -->
+        <Button text="S'inscrire"
+                onAction="#handleRegister"
+                prefWidth="250"
+                style="-fx-background-color: #43a047;
+                       -fx-text-fill: white;
+                       -fx-background-radius: 10;
+                       -fx-font-weight: bold;" />
+
+        <!-- Lien vers login -->
+        <Hyperlink text="Déjà un compte ? Se connecter"
+                   onAction="#goToLogin"
+                   style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;" />
+
+    </VBox>
+
+</AnchorPane>
