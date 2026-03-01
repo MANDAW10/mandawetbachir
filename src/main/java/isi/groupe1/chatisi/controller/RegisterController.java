@@ -51,7 +51,7 @@ public class RegisterController {
             // Création de l'utilisateur avec statut non validé
             User user = new User();
             user.setUsername(username);
-            user.setPassword(password); // Pour plus de sécurité : hasher le mot de passe
+            user.setPassword(password);
             user.setRole(RoleStatus.USER);
             user.setValidatonStatus(ValidatonStatus.EN_ATTENTE);
 
