@@ -1,52 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.image.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefWidth="400" prefHeight="550"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="isi.groupe1.chatisi.controller.LoginController"
-            style="-fx-background-color: linear-gradient(to bottom, #e8f5e9, white);">
+<HBox fx:id="noeudPrincipal" prefWidth="900" prefHeight="600" 
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="isi.groupe1.chatisi.controller.LoginController"
+      styleClass="root">
+            
+    <stylesheets>
+        <URL value="@css/style.css"/>
+    </stylesheets>
 
-    <VBox spacing="20"
-          alignment="CENTER"
-          AnchorPane.topAnchor="100"
-          AnchorPane.leftAnchor="100"
-          AnchorPane.rightAnchor="100">
-
-        <ImageView fitHeight="100" fitWidth="100">
+    <!-- LEFT SIDE BRANDING -->
+    <VBox HBox.hgrow="ALWAYS" alignment="CENTER" styleClass="auth-branding-panel" spacing="20">
+        <ImageView fitHeight="150" fitWidth="150">
             <image>
-                <Image url="@../../../assets/user.png"/>
+                <Image url="@assets/user.png"/>
             </image>
         </ImageView>
-
-        <Label text="Messagerie"
-               style="-fx-font-size: 30px;
-                      -fx-text-fill: #2e7d32;
-                      -fx-font-weight: bold;" />
-
-        <TextField fx:id="usernameField"
-                   promptText="Nom d'utilisateur"
-                   style="-fx-background-radius: 10; -fx-padding: 10;" />
-
-        <PasswordField fx:id="passwordField"
-                       promptText="Mot de passe"
-                       style="-fx-background-radius: 10; -fx-padding: 10;" />
-
-        <Button text="Se connecter"
-                onAction="#handleLogin"
-                prefWidth="250"
-                style="-fx-background-color: #43a047;
-                       -fx-text-fill: white;
-                       -fx-background-radius: 10;
-                       -fx-font-weight: bold;" />
-
-        <!-- Lien vers la page d'inscription -->
-        <Hyperlink text="Pas encore de compte ? S'inscrire"
-                   onAction="#goToRegister"
-                   style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;" />
-
+        <Label text="Chat ISI" style="-fx-font-size: 42px; -fx-font-weight: 900; -fx-text-fill: white;" />
+        <Label text="L'application de communication premium par le Groupe 1" 
+               style="-fx-font-size: 16px; -fx-text-fill: rgba(255,255,255,0.8); -fx-wrap-text: true;" 
+               textAlignment="CENTER"
+               maxWidth="250"/>
     </VBox>
 
-</AnchorPane>
+    <!-- RIGHT SIDE LOGIN FORM -->
+    <VBox HBox.hgrow="ALWAYS" alignment="CENTER" style="-fx-background-color: transparent;">
+        <!-- Theme Toggle Button Top Right -->
+        <HBox alignment="TOP_RIGHT">
+            <Button text="theme" onAction="#toggleTheme" style="-fx-background-color: transparent; -fx-text-fill: -text-main; -fx-cursor: hand; -fx-font-weight: bold;"/>
+            <padding>
+                <Insets top="10" right="20" bottom="0" left="0"/>
+            </padding>
+        </HBox>
+        <padding>
+            <Insets top="20" right="60" bottom="40" left="60"/>
+        </padding>
+
+        <VBox alignment="CENTER_LEFT" spacing="5" maxWidth="350">
+            <Label text="Bon retour," styleClass="title-label" />
+            <Label text="Veuillez saisir vos identifiants pour continuer." styleClass="subtitle-label" />
+        </VBox>
+
+        <Region prefHeight="40" />
+
+        <VBox spacing="20" maxWidth="350">
+            <VBox spacing="8">
+                <Label text="Nom d'utilisateur" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -text-main;" />
+                <TextField fx:id="champNomUtilisateur" promptText="votre pseudo" styleClass="text-field" />
+            </VBox>
+
+            <VBox spacing="8">
+                <Label text="Mot de passe" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -text-main;" />
+                <PasswordField fx:id="champMotDePasse" promptText="••••••••" styleClass="password-field" />
+            </VBox>
+
+            <Region prefHeight="10" />
+
+            <Button text="Se connecter" onAction="#handleLogin" maxWidth="Infinity" styleClass="button-primary" />
+        </VBox>
+
+        <Region prefHeight="35" />
+
+        <HBox alignment="CENTER" spacing="5">
+            <Label text="Pas encore de compte ?" style="-fx-text-fill: -text-muted; -fx-font-size: 13px;" />
+            <Hyperlink text="Creer un compte" onAction="#goToRegister" styleClass="hyperlink" />
+        </HBox>
+    </VBox>
+
+</HBox>

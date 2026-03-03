@@ -9,32 +9,39 @@ import lombok.Setter;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 
+
 @Entity
-@Table(name = "messages")
+@Table(name = "messages_chat")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Message {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected long id;
+
 
     @ManyToOne
     @JoinColumn(name = "expediteur_id")
     protected User expediteur;
 
+
     @ManyToOne
     @JoinColumn(name = "destinataire_id")
     protected User destinataire;
 
-    @Column(name = "content")
+
+    @Column(name = "contenu")
     public String contenu;
+
 
     protected LocalDateTime dateEnvoi;
 
+
     @Enumerated(EnumType.STRING)
-    protected MessageStatus messageStatus;
+    protected MessageStatus statutMessage;
 
 }

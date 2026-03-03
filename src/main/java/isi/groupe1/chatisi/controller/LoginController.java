@@ -11,25 +11,45 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.scene.layout.HBox;
+import javafx.fxml.FXML;
 
+import isi.groupe1.chatisi.utils.ThemeManager;
+import isi.groupe1.chatisi.utils.PasswordUtil;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.NoResultException;
 import javax.persistence.Persistence;
+import java.util.List;
 
 public class LoginController {
 
-    public TextField usernameField;
-    public PasswordField passwordField;
+    @FXML
+    private HBox noeudPrincipal;
 
-    private EntityManagerFactory emf = Persistence.createEntityManagerFactory("maPU");
+    @FXML
+    public TextField champNomUtilisateur;
+    
+    @FXML
+    public PasswordField champMotDePasse;
 
-    /**
-     * Méthode appelée lorsque l'utilisateur clique sur "Se connecter"
-     */
+    @FXML
+    public void initialize() {
+        javafx.application.Platform.runLater(() -> {
+            ThemeManager.applyTheme(noeudPrincipal.getScene());
+        });
+    }
+
+    @FXML
+    public void toggleTheme(ActionEvent event) {
+        ThemeManager.toggleTheme(noeudPrincipal.getScene());
+    }
+
+    private final EntityManagerFactory emf = Persistence.createEntityManagerFactory("maPU");
+
     public void handleLogin(ActionEvent event) {
-        String username = usernameField.getText().trim();
-        String password = passwordField.getText().trim();
+        String username = champNomUtilisateur.getText().trim();
+        String password = champMotDePasse.getText().trim();
 
         if (username.isEmpty() || password.isEmpty()) {
             showAlert("Erreur", "Veuillez remplir tous les champs !");
@@ -37,75 +57,69 @@ public class LoginController {
         }
 
         EntityManager em = emf.createEntityManager();
-
         try {
-            // Récupération de l'utilisateur dans la base
             User user = em.createQuery(
-                            "SELECT u FROM User u WHERE u.username = :username AND u.password = :password", User.class)
+                            "SELECT u FROM User u WHERE u.nomUtilisateur = :username AND u.motDePasse = :password", User.class)
                     .setParameter("username", username)
-                    .setParameter("password", password)
+                    .setParameter("password", PasswordUtil.hashPassword(password))
                     .getSingleResult();
 
-            // Vérifier si le compte est validé
-            if (user.getValidatonStatus() != ValidatonStatus.VALIDER) {
+            if (user.getStatutValidation() != ValidatonStatus.VALIDER) {
                 showAlert("Compte non validé", "Votre compte n'est pas encore validé par l'administrateur.");
                 return;
             }
 
-            // Récupération de la fenêtre actuelle
-            Stage stage = (Stage) usernameField.getScene().getWindow();
-
-            // Déterminer le FXML à charger en fonction du rôle
-            String fxmlPath;
-            String title;
-
-            if (user.getRole() == RoleStatus.ADMIN) {
-                fxmlPath = "/isi/groupe1/chatisi/Admin.fxml"; // Assure-toi que ce fichier existe
-                title = "Interface Admin";
-            } else {
-                fxmlPath = "/isi/groupe1/chatisi/Chat.fxml"; // Assure-toi que ce fichier existe
-                title = "Interface Utilisateur";
+            if (user.estEnLigne()) {
+                showAlert("Erreur", "Cet utilisateur est déja connecté");
+                return;
             }
 
-            // Charger le FXML
+            em.getTransaction().begin();
+            user.setEnLigne(true);
+            em.getTransaction().commit();
+
+            Stage stage = (Stage) champNomUtilisateur.getScene().getWindow();
+            String fxmlPath = (user.getRole() == RoleStatus.ADMIN) ? "/isi/groupe1/chatisi/Admin.fxml" : "/isi/groupe1/chatisi/Chat.fxml";
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
-            // Configurer la scène
+            if (user.getRole() != RoleStatus.ADMIN) {
+                ChatController chatController = loader.getController();
+                List<User> validatedUsers = em.createQuery(
+                        "SELECT u FROM User u WHERE u.statutValidation = :status", User.class)
+                    .setParameter("status", ValidatonStatus.VALIDER)
+                    .getResultList();
+                chatController.startClient("localhost", 5000, user, validatedUsers);
+            }
+
             stage.setScene(new Scene(root));
-            stage.setTitle(title);
+            stage.setTitle(user.getRole() == RoleStatus.ADMIN ? "Admin" : "Chat");
             stage.setMaximized(true);
 
         } catch (NoResultException e) {
             showAlert("Erreur", "Nom d'utilisateur ou mot de passe incorrect.");
         } catch (Exception e) {
             e.printStackTrace();
-            showAlert("Erreur", "Impossible de charger l'interface. Vérifie les chemins FXML !");
+            showAlert("Erreur", "Impossible de charger l'interface.");
         } finally {
             em.close();
         }
     }
 
-    /**
-     * Méthode pour aller sur la page d'inscription
-     */
     public void goToRegister(ActionEvent event) {
         try {
-            Stage stage = (Stage) usernameField.getScene().getWindow();
+            Stage stage = (Stage) champNomUtilisateur.getScene().getWindow();
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/isi/groupe1/chatisi/Register.fxml"));
             Parent root = loader.load();
             stage.setScene(new Scene(root));
             stage.setTitle("Inscription");
-            stage.setMaximized(false);
+            stage.setMaximized(true);
         } catch (Exception e) {
             e.printStackTrace();
-            showAlert("Erreur", "Impossible de charger la page d'inscription. Vérifie le chemin FXML !");
+            showAlert("Erreur", "Impossible de charger la page d'inscription.");
         }
     }
 
-    /**
-     * Affiche une alerte avec un message donné
-     */
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

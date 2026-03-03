@@ -12,39 +12,58 @@ import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "users")
+@Table(name = "utilisateurs")
 public class User {
 
-    @Id()
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    protected long id;
+    private long id;
 
-    @Column(unique = true,  nullable = false, name = "username")
-    protected String username;
 
-    @Column(name = "password")
-    protected String password;
+    @Column(unique = true, nullable = false)
+    private String nomUtilisateur;
+
 
     @Column(nullable = false)
+    private String motDePasse;
+
+
+    @Enumerated(EnumType.STRING)
+    private RoleStatus role = RoleStatus.USER;
+
+
+    @Enumerated(EnumType.STRING)
+    private ValidatonStatus statutValidation = ValidatonStatus.EN_ATTENTE;
+
+
+    @Enumerated(EnumType.STRING)
+    private UserStatus statutUtilisateur = UserStatus.OFFLINE;
+
+
     private LocalDateTime dateCreation = LocalDateTime.now();
 
+
     @OneToMany(mappedBy = "expediteur")
-    protected List<Message> messagesEnvoye;
+    private List<Message> messagesEnvoyes;
+
 
     @OneToMany(mappedBy = "destinataire")
-    protected List<Message> messageRecu;
+    private List<Message> messagesRecus;
 
-    @Enumerated(EnumType.STRING)
-    private UserStatus userStatus = UserStatus.ONLINE; // dans User.java
 
-    @Enumerated(EnumType.STRING)
-    protected ValidatonStatus validatonStatus;
+    public boolean estEnLigne() {
+        return this.statutUtilisateur == UserStatus.ONLINE;
+    }
 
-    @Enumerated(EnumType.STRING)
-    protected RoleStatus role = RoleStatus.USER;
+
+    public void setEnLigne(boolean enLigne) {
+        this.statutUtilisateur = enLigne ? UserStatus.ONLINE : UserStatus.OFFLINE;
+    }
 }

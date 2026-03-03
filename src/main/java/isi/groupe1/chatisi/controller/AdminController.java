@@ -11,6 +11,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.VBox;
+import javafx.event.ActionEvent;
+import javafx.application.Platform;
+import isi.groupe1.chatisi.utils.ThemeManager;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
@@ -21,7 +25,10 @@ import java.util.List;
 public class AdminController {
 
     @FXML
-    private TableView<User> userTable;
+    private VBox noeudPrincipal;
+
+    @FXML
+    private TableView<User> tableauUtilisateurs;
 
     @FXML
     private TableColumn<User, String> usernameCol;
@@ -36,52 +43,96 @@ public class AdminController {
     private TableColumn<User, String> roleCol;
 
     @FXML
-    private Button validerBtn;
+    private Button boutonValider;
 
     @FXML
-    private Button refuserBtn;
+    private Button boutonRefuser;
+
+    @FXML
+    private Button boutonDeconnexion;
 
     private ObservableList<User> utilisateurs = FXCollections.observableArrayList();
     private EntityManagerFactory emf = Persistence.createEntityManagerFactory("maPU");
-    private Long adminId = 1L; // ID de l'admin connecté
+    private Long adminId = 1L;
 
     @FXML
     public void initialize() {
-        // Lier les colonnes avec gestion des nulls
+        Platform.runLater(() -> {
+            if (noeudPrincipal != null && noeudPrincipal.getScene() != null) {
+                ThemeManager.applyTheme(noeudPrincipal.getScene());
+            }
+        });
+
         usernameCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getUsername() != null ? data.getValue().getUsername() : "UNKNOWN"
+                data.getValue().getNomUtilisateur() != null ? data.getValue().getNomUtilisateur() : "UNKNOWN"
         ));
 
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getUserStatus() != null ? data.getValue().getUserStatus().name() : "UNKNOWN"
+                data.getValue().getStatutUtilisateur() != null ? data.getValue().getStatutUtilisateur().name() : "UNKNOWN"
         ));
 
         validationCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getValidatonStatus() != null ? data.getValue().getValidatonStatus().name() : "UNKNOWN"
+                data.getValue().getStatutValidation() != null ? data.getValue().getStatutValidation().name() : "UNKNOWN"
         ));
 
         roleCol.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getRole() != null ? data.getValue().getRole().name() : "UNKNOWN"
         ));
 
-        userTable.setItems(utilisateurs);
+        tableauUtilisateurs.setItems(utilisateurs);
         refreshTable();
 
-        validerBtn.setOnAction(e -> {
-            User selected = userTable.getSelectionModel().getSelectedItem();
+        boutonValider.setOnAction(e -> {
+            User selected = tableauUtilisateurs.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 validerUtilisateur(adminId, selected.getId());
                 refreshTable();
             }
         });
 
-        refuserBtn.setOnAction(e -> {
-            User selected = userTable.getSelectionModel().getSelectedItem();
+        boutonRefuser.setOnAction(e -> {
+            User selected = tableauUtilisateurs.getSelectionModel().getSelectedItem();
             if (selected != null) {
                 refuserUtilisateur(adminId, selected.getId());
                 refreshTable();
             }
         });
+
+        boutonDeconnexion.setOnAction(e -> {
+            deconnecterAdmin();
+        });
+    }
+
+    @FXML
+    public void toggleTheme(ActionEvent event) {
+        if (noeudPrincipal != null && noeudPrincipal.getScene() != null) {
+            ThemeManager.toggleTheme(noeudPrincipal.getScene());
+        }
+    }
+
+    private void deconnecterAdmin() {
+        EntityManager em = emf.createEntityManager();
+        try {
+            em.getTransaction().begin();
+            User admin = em.find(User.class, adminId);
+            if (admin != null) {
+                admin.setEnLigne(false);
+            }
+            em.getTransaction().commit();
+
+            javafx.stage.Stage stage = (javafx.stage.Stage) boutonDeconnexion.getScene().getWindow();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/isi/groupe1/chatisi/Login.fxml"));
+            javafx.scene.Parent root = loader.load();
+            stage.setScene(new javafx.scene.Scene(root));
+            stage.setTitle("Login");
+            stage.setMaximized(true);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            showAlert("Erreur", "Impossible de se déconnecter.");
+        } finally {
+            em.close();
+        }
     }
 
     private void refreshTable() {
@@ -93,7 +144,7 @@ public class AdminController {
         EntityManager em = emf.createEntityManager();
         try {
             return em.createQuery(
-                            "SELECT u FROM User u WHERE u.validatonStatus = :status", User.class)
+                            "SELECT u FROM User u WHERE u.statutValidation = :status", User.class)
                     .setParameter("status", ValidatonStatus.EN_ATTENTE)
                     .getResultList();
         } finally {
@@ -112,7 +163,7 @@ public class AdminController {
             }
             tx.begin();
             User u = em.find(User.class, userId);
-            if (u != null) u.setValidatonStatus(ValidatonStatus.VALIDER);
+            if (u != null) u.setStatutValidation(ValidatonStatus.VALIDER);
             em.merge(u);
             tx.commit();
         } catch (Exception e) {
@@ -134,7 +185,7 @@ public class AdminController {
             }
             tx.begin();
             User u = em.find(User.class, userId);
-            if (u != null) u.setValidatonStatus(ValidatonStatus.REFUSER);
+            if (u != null) u.setStatutValidation(ValidatonStatus.REFUSER);
             em.merge(u);
             tx.commit();
         } catch (Exception e) {

@@ -18,7 +18,7 @@ public class Main extends Application {
         Scene scene = new Scene(loader.load());
 
         stage.setTitle("Messagerie ISI");
-        stage.setMaximized(false);
+        stage.setMaximized(true);
         stage.setScene(scene);
         stage.show();
     }
@@ -26,7 +26,7 @@ public class Main extends Application {
     public static void main(String[] args) {
         // Initialisation admin avant JavaFX
         UserService userService = new UserService();
-        userService.initAdmin();
+        userService.createAdminIfNone();
         // Lancer l'application JavaFX
         launch(args);
     }

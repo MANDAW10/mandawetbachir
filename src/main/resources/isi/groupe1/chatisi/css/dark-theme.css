@@ -1,0 +1,41 @@
+/* dark-theme.css */
+.root {
+    -bg-root: #121212;
+    -bg-card: #1E1E1E;
+    -bg-input: #2D2D2D;
+    -bg-sidebar: #1E1E1E;
+    -bg-topbar: rgba(30, 30, 30, 0.9);
+    -bg-chat-main: #121212;
+
+    -bg-bubble-sent: #004d40;
+    -bg-bubble-received: #2D2D2D;
+
+    -bg-auth-bg: linear-gradient(to bottom right, #121212, #212121);
+    -bg-auth-panel: linear-gradient(to bottom right, #1565C0, #003C8F);
+
+    -color-border: #424242;
+    -color-border-focus: #64B5F6;
+
+    -text-main: #E0E0E0;
+    -text-muted: #9E9E9E;
+    -text-prompt: #757575;
+    -text-inverse: #FFFFFF;
+    -text-hyperlink: #64B5F6;
+
+    -shadow-subtle: rgba(0, 0, 0, 0.1);
+    -shadow-light: rgba(0, 0, 0, 0.2);
+    -shadow-card: rgba(0, 0, 0, 0.4);
+    -shadow-focus: rgba(100, 181, 246, 0.2);
+
+    -btn-primary-bg: linear-gradient(to right, #1976D2, #115293);
+    -btn-primary-hover: linear-gradient(to right, #1E88E5, #1565C0);
+    -btn-primary-pressed: #0D47A1;
+    -btn-primary-shadow: rgba(25, 118, 210, 0.4);
+    -btn-primary-shadow-hover: rgba(25, 118, 210, 0.6);
+
+    -list-hover: #2D2D2D;
+    -list-selected: #1A365D;
+    -list-border: #424242;
+
+    -status-bg: #1E1E1E;
+}

@@ -8,7 +8,7 @@
         <!-- JDBC Connection Configuration -->
         <properties>
             <property name="javax.persistence.jdbc.driver" value="org.postgresql.Driver" />
-            <property name="javax.persistence.jdbc.url" value="jdbc:postgresql://localhost:5433/messager_isi" />
+            <property name="javax.persistence.jdbc.url" value="jdbc:postgresql://localhost:5433/exam_bd" />
             <property name="javax.persistence.jdbc.user" value="postgres" />
             <property name="javax.persistence.jdbc.password" value="Yayesatafall2003" />
 

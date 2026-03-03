@@ -1,0 +1,258 @@
+/* ============ GLOBAL ============ */
+.root {
+    -fx-font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    -fx-background-color: -bg-root;
+}
+
+/* ============ TEXT FIELDS & PASSWORDS ============ */
+.text-field,
+.password-field {
+    -fx-background-color: -bg-input;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 15px;
+    -fx-font-size: 14px;
+    -fx-text-fill: -text-main;
+    -fx-prompt-text-fill: -text-prompt;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: -color-border-focus;
+    -fx-background-color: -bg-card;
+    -fx-effect: dropshadow(three-pass-box, -shadow-focus, 10, 0, 0, 0);
+}
+
+/* ============ BUTTONS ============ */
+.button-primary {
+    -fx-background-color: -btn-primary-bg;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 20px;
+    -fx-background-radius: 25px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, -btn-primary-shadow, 10, 0, 0, 5);
+}
+
+.button-primary:hover {
+    -fx-background-color: -btn-primary-hover;
+    -fx-effect: dropshadow(three-pass-box, -btn-primary-shadow-hover, 15, 0, 0, 5);
+}
+
+.button-primary:pressed {
+    -fx-background-color: -btn-primary-pressed;
+    -fx-effect: dropshadow(three-pass-box, -shadow-focus, 5, 0, 0, 2);
+}
+
+.button-danger {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 25px;
+    -fx-cursor: hand;
+}
+
+.button-danger:hover {
+    -fx-background-color: #C0392B;
+}
+
+.button-success {
+    -fx-background-color: #2ECC71;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 25px;
+    -fx-cursor: hand;
+}
+
+.button-success:hover {
+    -fx-background-color: #27AE60;
+}
+
+.button-outline-danger {
+    -fx-background-color: transparent;
+    -fx-text-fill: #E74C3C;
+    -fx-border-color: #E74C3C;
+    -fx-border-radius: 20px;
+    -fx-border-width: 2px;
+    -fx-padding: 8px 15px;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.button-outline-danger:hover {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+}
+
+/* ============ ROUND SEND BUTTON ============ */
+.button-send {
+    -fx-background-color: #25D366;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 50%;
+    -fx-min-width: 50px;
+    -fx-min-height: 50px;
+    -fx-max-width: 50px;
+    -fx-max-height: 50px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 211, 102, 0.4), 10, 0, 0, 4);
+}
+
+.button-send:hover {
+    -fx-background-color: #1EBE5D;
+}
+
+.button-send:disabled {
+    -fx-background-color: #BDC3C7;
+    -fx-effect: none;
+    -fx-cursor: default;
+}
+
+/* ============ CARDS & CONTAINERS ============ */
+.card {
+    -fx-background-color: -bg-card;
+    -fx-background-radius: 12px;
+    -fx-padding: 40px;
+    -fx-effect: dropshadow(three-pass-box, -shadow-card, 25, 0, 0, 10);
+}
+
+.auth-background {
+    -fx-background-color: -bg-auth-bg;
+}
+
+.auth-branding-panel {
+    -fx-background-color: -bg-auth-panel;
+    -fx-padding: 40px;
+}
+
+/* ============ LABELS & TYPOGRAPHY ============ */
+.title-label {
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -text-main;
+}
+
+.subtitle-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: -text-muted;
+}
+
+.hyperlink {
+    -fx-text-fill: -text-hyperlink;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: -color-border-focus;
+    -fx-underline: true;
+}
+
+/* ============ CHAT SPECIFIC ============ */
+.chat-sidebar {
+    -fx-background-color: -bg-sidebar;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.chat-sidebar-header {
+    -fx-background-color: -bg-sidebar;
+    -fx-padding: 20px;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.chat-header-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -text-main;
+}
+
+.chat-main {
+    -fx-background-color: -bg-chat-main;
+}
+
+.chat-top-bar {
+    -fx-background-color: -bg-topbar;
+    -fx-padding: 15px 25px;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 0 1px 0;
+    -fx-effect: dropshadow(three-pass-box, -shadow-subtle, 5, 0, 0, 2);
+}
+
+.chat-bubble-sent {
+    -fx-background-color: -bg-bubble-sent;
+    -fx-background-radius: 15px 15px 0 15px;
+    -fx-padding: 12px 18px;
+    -fx-effect: dropshadow(three-pass-box, -shadow-light, 5, 0, 0, 2);
+}
+
+.chat-bubble-received {
+    -fx-background-color: -bg-bubble-received;
+    -fx-background-radius: 15px 15px 15px 0;
+    -fx-padding: 12px 18px;
+    -fx-effect: dropshadow(three-pass-box, -shadow-light, 5, 0, 0, 2);
+}
+
+.chat-message-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: -text-main;
+}
+
+.chat-input-area {
+    -fx-background-color: -bg-card;
+    -fx-padding: 15px 20px;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.chat-input-field {
+    -fx-background-color: -bg-input;
+    -fx-border-color: transparent;
+    -fx-background-radius: 25px;
+    -fx-padding: 12px 20px;
+    -fx-font-size: 15px;
+    -fx-text-fill: -text-main;
+}
+
+.chat-input-field:focused {
+    -fx-background-color: -bg-card;
+    -fx-border-color: -color-border-focus;
+    -fx-effect: none;
+}
+
+/* ============ LIST VIEW ============ */
+.list-view {
+    -fx-background-color: transparent;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-main;
+    -fx-font-size: 15px;
+    -fx-padding: 12px 15px;
+    -fx-border-color: transparent transparent -list-border transparent;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: -list-hover;
+    -fx-cursor: hand;
+}
+
+.list-cell:filled:selected:focused,
+.list-cell:filled:selected {
+    -fx-background-color: -list-selected;
+    -fx-text-fill: -text-hyperlink;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent transparent -text-hyperlink;
+    -fx-border-width: 0 0 0 4px;
+}

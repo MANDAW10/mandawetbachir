@@ -1,49 +1,80 @@
 package isi.groupe1.chatisi.service;
 
 import isi.groupe1.chatisi.enumeration.RoleStatus;
-import isi.groupe1.chatisi.enumeration.UserStatus;
 import isi.groupe1.chatisi.enumeration.ValidatonStatus;
 import isi.groupe1.chatisi.model.User;
+import isi.groupe1.chatisi.utils.PasswordUtil;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
-import javax.persistence.EntityTransaction;
 import javax.persistence.Persistence;
-import java.time.LocalDateTime;
+import java.util.List;
 
 public class UserService {
 
-    private EntityManagerFactory emf = Persistence.createEntityManagerFactory("maPU");
+    private final EntityManagerFactory emf = Persistence.createEntityManagerFactory("maPU");
 
-    public void initAdmin() {
+    public List<User> getAllValidatedUsers() {
         EntityManager em = emf.createEntityManager();
-        EntityTransaction tx = em.getTransaction();
-
         try {
-            // Vérifier si un admin existe déjà
+            return em.createQuery(
+                            "SELECT u FROM User u WHERE u.statutValidation = :status", User.class)
+                    .setParameter("status", ValidatonStatus.VALIDER)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
+    public void createAdminIfNone() {
+        EntityManager em = emf.createEntityManager();
+        try {
             long count = em.createQuery(
                             "SELECT COUNT(u) FROM User u WHERE u.role = :role", Long.class)
                     .setParameter("role", RoleStatus.ADMIN)
                     .getSingleResult();
-
             if (count == 0) {
-                tx.begin();
+                em.getTransaction().begin();
                 User admin = new User();
-                admin.setUsername("admin");
-                admin.setPassword("admin123");
-                admin.setDateCreation(LocalDateTime.now());
-                admin.setUserStatus(UserStatus.ONLINE);
-                admin.setValidatonStatus(ValidatonStatus.VALIDER);
+                admin.setNomUtilisateur("admin");
+                admin.setMotDePasse(PasswordUtil.hashPassword("admin123"));
                 admin.setRole(RoleStatus.ADMIN);
-
+                admin.setStatutValidation(ValidatonStatus.VALIDER);
                 em.persist(admin);
-                tx.commit();
-                System.out.println("Admin créé avec succès !");
+                em.getTransaction().commit();
             }
+        } finally {
+            em.close();
+        }
+    }
 
+    public void setUserOnline(String username, boolean online) {
+        EntityManager em = emf.createEntityManager();
+        try {
+            em.getTransaction().begin();
+            User user = em.createQuery(
+                            "SELECT u FROM User u WHERE u.nomUtilisateur = :username", User.class)
+                    .setParameter("username", username)
+                    .getSingleResult();
+            user.setEnLigne(online);
+            em.getTransaction().commit();
         } catch (Exception e) {
-            if (tx.isActive()) tx.rollback();
+            if (em.getTransaction().isActive()) em.getTransaction().rollback();
             e.printStackTrace();
+        } finally {
+            em.close();
+        }
+    }
+
+    public User getUserByUsername(String username) {
+        EntityManager em = emf.createEntityManager();
+        try {
+            return em.createQuery(
+                            "SELECT u FROM User u WHERE u.nomUtilisateur = :username", User.class)
+                    .setParameter("username", username)
+                    .getSingleResult();
+        } catch (Exception e) {
+            return null;
         } finally {
             em.close();
         }
